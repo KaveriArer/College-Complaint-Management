@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Complaint Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>CollegeCare</h2>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#login">Login</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section id="home" class="hero">
+    <div>
+        <h1>College Complaint Management System</h1>
+        <p>A smart platform to report, track and resolve college complaints.</p>
+        <a href="#login" class="btn">Get Started</a>
+    </div>
+</section>
+
+<section id="about">
+    <h2>About Our System</h2>
+    <p>
+        This platform helps students submit complaints related to
+        classrooms, laboratories, hostels, transport and other
+        college facilities. Administrators can manage and resolve
+        complaints efficiently.
+    </p>
+</section>
+
+<section id="login">
+    <h2>Choose Your Login</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Student Login</h3>
+            <p>Submit complaints and track their status.</p>
+            <button onclick="showStudent()">Student Portal</button>
+        </div>
+
+        <div class="card">
+            <h3>Admin Login</h3>
+            <p>Manage complaints and update their status.</p>
+            <button onclick="showAdmin()">Admin Portal</button>
+        </div>
+    </div>
+</section>
+
+<section id="studentSection" class="portal hidden">
+    <h2>Student Complaint Portal</h2>
+
+    <form id="complaintForm">
+        <input type="text" id="studentName"
+            placeholder="Student Name" required>
+
+        <input type="text" id="studentId"
+            placeholder="Student ID" required>
+
+        <input type="text" id="department"
+            placeholder="Department" required>
+
+        <select id="category" required>
+            <option value="">Select Complaint Category</option>
+            <option>Hostel</option>
+            <option>Classroom</option>
+            <option>Laboratory</option>
+            <option>Transport</option>
+            <option>Faculty</option>
+            <option>Other</option>
+        </select>
+
+        <textarea id="description"
+            placeholder="Describe your complaint"
+            required></textarea>
+
+        <button type="submit">Submit Complaint</button>
+    </form>
+
+    <div id="studentMessage"></div>
+</section>
+
+<section id="adminSection" class="portal hidden">
+    <h2>Admin Login</h2>
+
+    <form id="adminLoginForm">
+        <input type="text" id="adminUsername"
+            placeholder="Admin Username" required>
+
+        <input type="password" id="adminPassword"
+            placeholder="Admin Password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <div id="adminDashboard" class="hidden">
+        <h2>Admin Dashboard</h2>
+        <div id="complaintList"></div>
+    </div>
+</section>
+
+<section class="complaint-tracking">
+    <h2>My Complaint Status</h2>
+    <p>Track the latest update on your complaint.</p>
+
+    <div class="tracking-form">
+        <input
+            type="number"
+            id="trackComplaintId"
+            placeholder="Enter Complaint ID"
+        >
+
+        <input
+            type="text"
+            id="trackStudentId"
+            placeholder="Enter Student ID"
+        >
+
+        <button onclick="checkComplaintStatus()">
+            Track Complaint
+        </button>
+    </div>
+
+    <div id="complaintStatusResult" class="status-result">
+        <p>Your complaint status will appear here.</p>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>College Complaint Management Support</p>
+    <p>Email: support@collegecare.com</p>
+</section>
+
+<footer>
+    <p>© 2026 CollegeCare | College Complaint Management System</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
